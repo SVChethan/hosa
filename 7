@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+int main() {
+    int pages[20], frame[10];
+    int n, f, i, j, pos = 0;
+    int faults = 0, hit;
+
+    printf("Enter number of pages: ");
+    scanf("%d", &n);
+    printf("Enter number of frames: ");
+    scanf("%d", &f);
+
+    printf("Enter reference string: ");
+    for (i = 0; i < n; i++) {
+        scanf("%d", &pages[i]);
+    }
+
+    for (i = 0; i < f; i++) {
+        frame[i] = -1;
+    }
+
+    for (i = 0; i < n; i++) {
+        hit = 0;
+        for (j = 0; j < f; j++) {
+            if (frame[j] == pages[i]) {
+                hit = 1;
+                break;
+            }
+        }
+
+        if (hit == 0) {
+            frame[pos] = pages[i];
+            pos = (pos + 1) % f;
+            faults++;
+            printf("%d\tPage Fault\n", pages[i]);
+        } else {
+            printf("%d\tPage Hit\n", pages[i]);
+        }
+    }
+
+    printf("\nTotal Page Faults: %d\n", faults);
+    return 0;
+}
